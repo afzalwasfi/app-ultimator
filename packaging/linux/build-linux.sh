@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Builds the Linux release of App Updater:
-#   dist/app-updater_<version>_amd64.deb
-#   dist/AppUpdater-<version>-x86_64.AppImage
+# Builds the Linux release of App Ultimator:
+#   dist/app-ultimator_<version>_amd64.deb
+#   dist/AppUltimator-<version>-x86_64.AppImage
 #   dist/SHA256SUMS-linux.txt
 #
 # Usage: packaging/linux/build-linux.sh [version]
@@ -15,19 +15,19 @@ umask 022
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$(cd "$script_dir/../.." && pwd)"
 
-app_project="$root/src/AppUpdater.App/AppUpdater.App.csproj"
+app_project="$root/src/AppUltimator.App/AppUltimator.App.csproj"
 publish_dir="$root/publish/linux-x64"
 dist_dir="$root/dist"
-exe_name="AppUpdater"
-pkg_name="app-updater"
-desktop_file="$script_dir/app-updater.desktop"
+exe_name="AppUltimator"
+pkg_name="app-ultimator"
+desktop_file="$script_dir/app-ultimator.desktop"
 icon_256="$root/assets/icon-256.png"
 icon_512="$root/assets/icon-512.png"
 icon_svg="$root/assets/icon.svg"
 # hicolor sizes installed from assets/icon-<n>.png; a missing size is skipped with a warning.
 icon_sizes="16 24 32 48 64 128 256 512"
 appimagetool_url="https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
-homepage="https://github.com/afzalwasfi/app-updater"
+homepage="https://github.com/afzalwasfi/app-ultimator"
 maintainer="afzalwasfi <110922714+afzalwasfi@users.noreply.github.com>"
 
 die() {
@@ -117,10 +117,10 @@ trap cleanup EXIT
 
 # The file name keeps the plain version: GitHub release assets may not keep '~'.
 deb_file="${pkg_name}_${version}_amd64.deb"
-appimage_file="AppUpdater-${version}-x86_64.AppImage"
+appimage_file="AppUltimator-${version}-x86_64.AppImage"
 sums_file="SHA256SUMS-linux.txt"
 
-printf 'App Updater %s (linux-x64)\n' "$version"
+printf 'App Ultimator %s (linux-x64)\n' "$version"
 printf 'dotnet: %s\n' "$dotnet_bin"
 
 # --- 1. Publish ---------------------------------------------------------------
@@ -175,6 +175,8 @@ cat > "$pkg/DEBIAN/control" <<EOF
 Package: $pkg_name
 Version: $deb_version
 Architecture: amd64
+Replaces: app-updater
+Conflicts: app-updater
 Maintainer: $maintainer
 Installed-Size: $installed_size
 Depends: libc6, libgcc-s1, libstdc++6, zlib1g, libgssapi-krb5-2, libssl3t64 | libssl3, libicu78 | libicu76 | libicu74 | libicu72 | libicu70, ca-certificates, tzdata, libx11-6, libice6, libsm6, libfontconfig1, libxrandr2, libxext6, libxi6, libxcursor1, libxfixes3, libgl1, pkexec | policykit-1
@@ -182,8 +184,8 @@ Suggests: flatpak, snapd
 Section: utils
 Priority: optional
 Homepage: $homepage
-Description: find outdated programs and update them from official sources
- App Updater lists the installed programs that have a newer version in your
+Description: install apps and keep programs up to date from official sources
+ App Ultimator lists the installed programs that have a newer version in your
  distribution's repositories, your Flatpak remotes or the Snap Store, and
  updates the ones you choose.
  .

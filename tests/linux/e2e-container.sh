@@ -2,7 +2,7 @@
 # End-to-end test inside a throwaway container of another distribution (CI only): scan, update everything,
 # and check that nothing is left to update. Runs as root, so pkexec isn't involved.
 set -eu
-app=/app/AppUpdater
+app=/app/AppUltimator
 export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
 
 if command -v dnf > /dev/null; then
@@ -42,3 +42,20 @@ if grep -q '"status": "updateAvailable"' /tmp/after.json; then
     echo "Updates are left after updating."
     exit 1
 fi
+
+echo "== $source: search and install"
+$app search tree > /tmp/search.txt
+head -n 5 /tmp/search.txt
+$app install "$source:tree" "$source:nano"
+tree --version
+nano --version | head -n 1
+
+echo "== $source: uninstall two programs in one go"
+# Two small programs with a menu entry, which is what makes them listed.
+case "$source" in
+    dnf) dnf -q -y install galculator mousepad > /dev/null ;;
+    zypper) zypper -q --non-interactive install --no-recommends galculator mousepad > /dev/null ;;
+    pacman) pacman -S --noconfirm galculator mousepad > /dev/null ;;
+esac
+$app uninstall "$source:galculator" "$source:mousepad" --yes
+if [ -e /usr/bin/galculator ] || [ -e /usr/bin/mousepad ]; then echo "They are still installed."; exit 1; fi

@@ -163,7 +163,7 @@ jobs:
       - name: Create release
         uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
-          name: App Updater ${{ needs.version.outputs.version }}
+          name: App Ultimator ${{ needs.version.outputs.version }}
           generate_release_notes: true
           prerelease: ${{ contains(needs.version.outputs.version, '-') }}
           fail_on_unmatched_files: true

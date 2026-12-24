@@ -16,7 +16,7 @@ People who want the programs on their PC current without visiting a dozen websit
 
 ## Product Purpose
 
-Find outdated programs and update them from official sources. Success is a PC whose programs are current, with nothing changed that the user didn't choose.
+First, install or uninstall many apps in one go; second, find outdated programs and update them. Installs and updates come from official sources. Success is a PC with the programs the user wants, all current, and nothing changed that they didn't choose.
 
 ## Positioning
 
@@ -24,7 +24,11 @@ One window over the package managers the systems already trust. It never downloa
 
 ## Capabilities and Constraints
 
-- Windows: winget, with the winget and Microsoft Store catalogs. Linux: apt, dnf, zypper or pacman, plus Flatpak and Snap.
+- Windows: winget, with the winget and Microsoft Store catalogs, then Chocolatey and GitHub releases for what winget lacks. Web search results are only ever opened in the browser. Linux: apt, dnf, zypper or pacman, plus Flatpak and Snap.
+- The popular apps list is bundled and holds only names, ids and logos (Simple Icons, CC0). Versions and downloads always come from the package manager.
+- Installers run one after another. Installing, uninstalling and updating never overlap.
+- Uninstalling needs a second click on a page that lists everything that will go. System parts are never offered; shared runtimes sit in a group of their own.
+- Leftover files are found by exact name in known places, shown before anything happens, and moved to the Recycle Bin or Trash, never deleted outright. When a folder could belong to a program that stays, it isn't listed.
 - Programs no catalog covers are listed as "Not covered", never as up to date.
 - Unknown versions, pinned programs and explicit-only packages are offered but never pre-selected.
 - Linux system packages are one item. Arch gets one full system update.
@@ -33,7 +37,7 @@ One window over the package managers the systems already trust. It never downloa
 
 ## Brand Commitments
 
-- Name: App Updater. The sole contributor is afzalwasfi. A sibling of Driver Ultimator, sharing its type, layout and component rules.
+- Name: App Ultimator. The sole contributor is afzalwasfi. A sibling of Driver Ultimator, sharing its type, layout and component rules.
 - Voice: plain, active, sentence case; errors say what happened and what to do.
 - No testimonials, user counts or benchmarks exist; don't invent any.
 

@@ -9,12 +9,12 @@
     <InvariantGlobalization>false</InvariantGlobalization>
 
     <!-- Single source of truth for the version. Bump here, then tag vX.Y.Z to release. -->
-    <Version>1.0.0</Version>
-    <Product>App Updater</Product>
+    <Version>1.1.0</Version>
+    <Product>App Ultimator</Product>
     <Authors>afzalwasfi</Authors>
     <Company>afzalwasfi</Company>
     <Copyright>Copyright (c) 2026 afzalwasfi</Copyright>
-    <RepositoryUrl>https://github.com/afzalwasfi/app-updater</RepositoryUrl>
+    <RepositoryUrl>https://github.com/afzalwasfi/app-ultimator</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
 </Project>

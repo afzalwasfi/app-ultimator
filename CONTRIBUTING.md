@@ -11,10 +11,10 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```bash
 dotnet test
-dotnet run --project src/AppUpdater.App -- --demo
+dotnet run --project src/AppUltimator.App -- --demo
 ```
 
 - `--demo` uses sample programs and never touches your computer.
-- Parsers are tested against saved tool output in `tests/AppUpdater.Tests/Fixtures`. If a package manager's output breaks one, add that output as a fixture.
+- Parsers are tested against saved tool output in `tests/AppUltimator.Tests/Fixtures`. If a package manager's output breaks one, add that output as a fixture.
 - New sources implement `IUpdateSource`. They must be an official channel, must not change anything during a scan, and must pass package names as arguments, never inside a shell string.
 - `tests/linux` holds end-to-end tests that change installed packages. Run them only in CI or a throwaway machine.

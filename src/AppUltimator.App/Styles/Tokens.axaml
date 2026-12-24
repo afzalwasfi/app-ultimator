@@ -1,0 +1,117 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!--
+    App Ultimator tokens. Cobalt ink on cool paper, and status colours that always
+    travel with an icon and words.
+    Spacing grid: 4 / 8 / 12 / 16 / 24 / 32. Radii: controls 4, surfaces 8.
+  -->
+
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="PageColor">#F4F5F8</Color>
+      <SolidColorBrush x:Key="PageBrush" Color="#F4F5F8" />
+      <SolidColorBrush x:Key="SidebarBrush" Color="#EAEDF3" />
+      <SolidColorBrush x:Key="NavSelectedBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="ChosenBrush" Color="#EAF0FC" />
+      <SolidColorBrush x:Key="TickBorderBrush" Color="#868D9C" />
+      <SolidColorBrush x:Key="PanelBrush" Color="#FFFFFF" />
+      <!-- Letter tiles: six hues that keep clear of the amber and red that mean something. -->
+      <!-- Behind icons that are only white or only black shapes. -->
+      <SolidColorBrush x:Key="WhiteIconPlateBrush" Color="#4A5568" />
+      <SolidColorBrush x:Key="BlackIconPlateBrush" Color="#EAEDF3" />
+      <SolidColorBrush x:Key="Tile1Brush" Color="#DCE6FB" />
+      <SolidColorBrush x:Key="Tile1InkBrush" Color="#1F4FB8" />
+      <SolidColorBrush x:Key="Tile2Brush" Color="#D3EDEC" />
+      <SolidColorBrush x:Key="Tile2InkBrush" Color="#0B625F" />
+      <SolidColorBrush x:Key="Tile3Brush" Color="#DAEEDC" />
+      <SolidColorBrush x:Key="Tile3InkBrush" Color="#1E6530" />
+      <SolidColorBrush x:Key="Tile4Brush" Color="#E7E0FA" />
+      <SolidColorBrush x:Key="Tile4InkBrush" Color="#5A3BB0" />
+      <SolidColorBrush x:Key="Tile5Brush" Color="#F6DDF0" />
+      <SolidColorBrush x:Key="Tile5InkBrush" Color="#922A78" />
+      <SolidColorBrush x:Key="Tile6Brush" Color="#DFE4EC" />
+      <SolidColorBrush x:Key="Tile6InkBrush" Color="#434C5F" />
+      <SolidColorBrush x:Key="PanelHoverBrush" Color="#F7F8FB" />
+      <SolidColorBrush x:Key="InkBrush" Color="#171B26" />
+      <SolidColorBrush x:Key="MutedInkBrush" Color="#565D6E" />
+      <SolidColorBrush x:Key="LineBrush" Color="#DDE1EA" />
+      <SolidColorBrush x:Key="AccentBrush" Color="#1F4FB8" />
+      <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="UpdateBrush" Color="#8F5A00" />
+      <SolidColorBrush x:Key="UpdateFillBrush" Color="#B7791F" />
+      <SolidColorBrush x:Key="FailedBrush" Color="#B42318" />
+      <SolidColorBrush x:Key="BlankTileBrush" Color="#CAD0DC" />
+      <SolidColorBrush x:Key="InfoBarBackgroundBrush" Color="#FFF4E0" />
+      <SolidColorBrush x:Key="InfoBarBorderBrush" Color="#E9C98F" />
+      <SolidColorBrush x:Key="ErrorBarBackgroundBrush" Color="#FDECEA" />
+      <SolidColorBrush x:Key="ErrorBarBorderBrush" Color="#F0B8B2" />
+      <SolidColorBrush x:Key="ScrimBrush" Color="#40171B26" />
+      <SolidColorBrush x:Key="SubtleHoverBrush" Color="#0F171B26" />
+      <SolidColorBrush x:Key="SubtlePressedBrush" Color="#1C171B26" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <Color x:Key="PageColor">#14171F</Color>
+      <SolidColorBrush x:Key="PageBrush" Color="#14171F" />
+      <SolidColorBrush x:Key="SidebarBrush" Color="#0F1219" />
+      <SolidColorBrush x:Key="NavSelectedBrush" Color="#222734" />
+      <SolidColorBrush x:Key="ChosenBrush" Color="#212C49" />
+      <SolidColorBrush x:Key="TickBorderBrush" Color="#7F8799" />
+      <SolidColorBrush x:Key="PanelBrush" Color="#1C202B" />
+      <SolidColorBrush x:Key="WhiteIconPlateBrush" Color="#4A5568" />
+      <SolidColorBrush x:Key="BlackIconPlateBrush" Color="#E7EAF2" />
+      <SolidColorBrush x:Key="Tile1Brush" Color="#263A6B" />
+      <SolidColorBrush x:Key="Tile1InkBrush" Color="#BACEFF" />
+      <SolidColorBrush x:Key="Tile2Brush" Color="#174846" />
+      <SolidColorBrush x:Key="Tile2InkBrush" Color="#9BE0DB" />
+      <SolidColorBrush x:Key="Tile3Brush" Color="#214829" />
+      <SolidColorBrush x:Key="Tile3InkBrush" Color="#A9E0B3" />
+      <SolidColorBrush x:Key="Tile4Brush" Color="#3E3169" />
+      <SolidColorBrush x:Key="Tile4InkBrush" Color="#D3C5FF" />
+      <SolidColorBrush x:Key="Tile5Brush" Color="#572A4B" />
+      <SolidColorBrush x:Key="Tile5InkBrush" Color="#F7BFE6" />
+      <SolidColorBrush x:Key="Tile6Brush" Color="#353D4D" />
+      <SolidColorBrush x:Key="Tile6InkBrush" Color="#CDD5E4" />
+      <SolidColorBrush x:Key="PanelHoverBrush" Color="#222734" />
+      <SolidColorBrush x:Key="InkBrush" Color="#E7EAF2" />
+      <SolidColorBrush x:Key="MutedInkBrush" Color="#9FA7B8" />
+      <SolidColorBrush x:Key="LineBrush" Color="#2E3442" />
+      <SolidColorBrush x:Key="AccentBrush" Color="#8FB0FF" />
+      <SolidColorBrush x:Key="OnAccentBrush" Color="#0C1838" />
+      <SolidColorBrush x:Key="UpdateBrush" Color="#E3A84A" />
+      <SolidColorBrush x:Key="UpdateFillBrush" Color="#E3A84A" />
+      <SolidColorBrush x:Key="FailedBrush" Color="#F28B7F" />
+      <SolidColorBrush x:Key="BlankTileBrush" Color="#3C4456" />
+      <SolidColorBrush x:Key="InfoBarBackgroundBrush" Color="#2E281A" />
+      <SolidColorBrush x:Key="InfoBarBorderBrush" Color="#5A4A27" />
+      <SolidColorBrush x:Key="ErrorBarBackgroundBrush" Color="#33201E" />
+      <SolidColorBrush x:Key="ErrorBarBorderBrush" Color="#6A3631" />
+      <SolidColorBrush x:Key="ScrimBrush" Color="#80000000" />
+      <SolidColorBrush x:Key="SubtleHoverBrush" Color="#14E7EAF2" />
+      <SolidColorBrush x:Key="SubtlePressedBrush" Color="#24E7EAF2" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <FontFamily x:Key="PlexSans">avares://AppUltimator/Assets/Fonts#IBM Plex Sans</FontFamily>
+  <FontFamily x:Key="ContentControlThemeFontFamily">avares://AppUltimator/Assets/Fonts#IBM Plex Sans</FontFamily>
+
+  <CornerRadius x:Key="ControlRadius">4</CornerRadius>
+  <CornerRadius x:Key="SurfaceRadius">8</CornerRadius>
+
+  <!-- Icons: 24 x 24 stroke paths, drawn with a 1.75 px round stroke. -->
+  <StreamGeometry x:Key="IconCheck">M5,12.5 L10,17.5 L19,7</StreamGeometry>
+  <StreamGeometry x:Key="IconUpdate">M12,19.5 L12,5 M6.5,10.5 L12,5 L17.5,10.5</StreamGeometry>
+  <StreamGeometry x:Key="IconAdd">M12,5 L12,19 M5,12 L19,12</StreamGeometry>
+  <StreamGeometry x:Key="IconRemove">M5,7 L19,7 M9.5,7 L9.5,4.5 L14.5,4.5 L14.5,7 M7,7 L8,19.5 L16,19.5 L17,7 M10.5,10.5 L10.7,16 M13.5,10.5 L13.3,16</StreamGeometry>
+  <StreamGeometry x:Key="IconArrowRight">M5,12 L19,12 M13.5,6.5 L19,12 L13.5,17.5</StreamGeometry>
+  <StreamGeometry x:Key="IconMinus">M12,3.5 A8.5,8.5 0 1 1 11.99,3.5 Z M8,12 L16,12</StreamGeometry>
+  <StreamGeometry x:Key="IconFailed">M12,3.5 A8.5,8.5 0 1 1 11.99,3.5 Z M9,9 L15,15 M15,9 L9,15</StreamGeometry>
+  <StreamGeometry x:Key="IconRestart">M19.5,12 A7.5,7.5 0 1 1 16.8,6.2 M17.5,2.8 L17.2,6.6 L13.4,6.4</StreamGeometry>
+  <StreamGeometry x:Key="IconAdjust">M4,7 L20,7 M4,17 L20,17 M9,4.5 L9,9.5 M15,14.5 L15,19.5</StreamGeometry>
+  <StreamGeometry x:Key="IconChevronDown">M7,10 L12,15 L17,10</StreamGeometry>
+  <StreamGeometry x:Key="IconChevronRight">M10,7 L15,12 L10,17</StreamGeometry>
+  <StreamGeometry x:Key="IconClose">M7,7 L17,17 M17,7 L7,17</StreamGeometry>
+  <StreamGeometry x:Key="IconOpen">M13.5,4.5 L19.5,4.5 L19.5,10.5 M19.5,4.5 L11.5,12.5 M17.5,14 L17.5,19.5 L4.5,19.5 L4.5,6.5 L10,6.5</StreamGeometry>
+  <StreamGeometry x:Key="IconSourceWarning">M12,4 L21,19.5 L3,19.5 Z M12,10 L12,14 M12,16.8 L12,17</StreamGeometry>
+  <StreamGeometry x:Key="IconSearch">M10.5,4 A6.5,6.5 0 1 1 10.49,4 Z M15.3,15.3 L20,20</StreamGeometry>
+</ResourceDictionary>

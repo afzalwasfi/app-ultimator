@@ -1,0 +1,113 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:AppUltimator.App.Controls"
+             xmlns:vm="using:AppUltimator.App.ViewModels"
+             x:Class="AppUltimator.App.Views.UninstallView"
+             x:DataType="vm:UninstallViewModel">
+
+  <Grid RowDefinitions="Auto,*">
+    <Grid Margin="32,20,32,16" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+      <StackPanel Spacing="8" MaxWidth="720" HorizontalAlignment="Left">
+        <TextBlock Classes="display" Text="{Binding Headline}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        <TextBlock Classes="lead muted" Text="{Binding Support}" TextWrapping="Wrap" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top" Margin="24,8,0,0">
+        <Button Classes="hero" Content="{Binding SecondaryText}" Command="{Binding CancelCommand}"
+                IsVisible="{Binding SecondaryText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <Button Classes="hero" Classes.accent="{Binding PrimaryIsAccent}" Classes.danger="{Binding IsConfirming}" Content="{Binding PrimaryText}"
+                Command="{Binding PrimaryCommand}" MinWidth="168" />
+      </StackPanel>
+
+      <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,20,0,0" ColumnDefinitions="320,*,Auto" IsVisible="{Binding IsBrowsing}">
+        <TextBox x:Name="SearchBox" Text="{Binding Query}" PlaceholderText="Search installed apps"
+                 AutomationProperties.Name="Search installed apps" ToolTip.Tip="Search installed apps (Ctrl+F)">
+          <TextBox.InnerLeftContent>
+            <c:IconView Data="{StaticResource IconSearch}" Foreground="{DynamicResource MutedInkBrush}" Margin="10,0,0,0" />
+          </TextBox.InnerLeftContent>
+        </TextBox>
+        <TextBlock Grid.Column="1" Text="{Binding SelectionText}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="16,0,8,0"
+                   IsVisible="{Binding ShowSelection}" ToolTip.Tip="{Binding SelectionText}" />
+        <Button Grid.Column="2" Theme="{StaticResource SubtleButton}" Command="{Binding ClearCommand}" IsVisible="{Binding ShowSelection}">
+          <TextBlock Classes="strong" Text="Clear" Foreground="{DynamicResource AccentBrush}" />
+        </Button>
+      </Grid>
+
+      <c:AppShelf Grid.Row="1" Grid.ColumnSpan="2" Margin="0,20,0,0" HorizontalAlignment="Left" Tiles="{Binding ShelfTiles}" IsVisible="{Binding ShelfTiles, Converter={x:Static ObjectConverters.IsNotNull}}"
+                  ReduceMotion="{Binding $parent[Window].((vm:MainViewModel)DataContext).ReduceMotion}" AutomationProperties.Name="{Binding Headline}" />
+    </Grid>
+
+    <!-- Choosing -->
+    <ScrollViewer Grid.Row="1" IsVisible="{Binding IsBrowsing}" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="32,0,32,24">
+        <TextBlock Classes="muted" Text="{Binding Note}" TextWrapping="Wrap" Margin="0,4,0,12" AutomationProperties.LiveSetting="Polite"
+                   IsVisible="{Binding Note, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <ItemsControl ItemsSource="{Binding Groups}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:InstalledGroup">
+              <StackPanel Spacing="8" Margin="0,0,0,24">
+                <TextBlock Classes="subtitle" Text="{Binding Title}" />
+                <TextBlock Classes="caption muted" Text="{Binding Hint}" TextWrapping="Wrap" Margin="0,-4,0,0"
+                           IsVisible="{Binding Hint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <ItemsControl ItemsSource="{Binding Apps}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <UniformGrid Columns="3" ColumnSpacing="8" RowSpacing="8" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:InstalledAppViewModel">
+                      <CheckBox Theme="{StaticResource AppCell}" IsChecked="{Binding IsSelected}"
+                                AutomationProperties.Name="{Binding AccessibleName}" ToolTip.Tip="{Binding Tip}">
+                        <Grid ColumnDefinitions="Auto,*">
+                          <c:ProgramTile Width="36" Height="36" Program="{Binding Name}" Source="{Binding Icon}" />
+                          <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Classes="strong" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Classes="caption muted" Text="{Binding Caption}" TextTrimming="CharacterEllipsis" />
+                          </StackPanel>
+                        </Grid>
+                      </CheckBox>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- What will go, progress and the result: the same rows as an update, then what was left behind -->
+    <ScrollViewer Grid.Row="1" IsVisible="{Binding IsRunVisible}" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="32,0,32,24" Spacing="24">
+        <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
+                CornerRadius="{StaticResource SurfaceRadius}" ClipToBounds="True">
+          <ItemsControl ItemsSource="{Binding Run}" />
+        </Border>
+        <StackPanel Spacing="8" IsVisible="{Binding HasLeftovers}">
+          <TextBlock Classes="subtitle" Text="Leftover files" />
+          <TextBlock Classes="muted" Text="{Binding LeftoverHint}" TextWrapping="Wrap" MaxWidth="720" HorizontalAlignment="Left" />
+          <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Margin="0,4,0,0"
+                  CornerRadius="{StaticResource SurfaceRadius}" ClipToBounds="True">
+            <ItemsControl ItemsSource="{Binding Leftovers}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:LeftoverViewModel">
+                  <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="16,8">
+                    <CheckBox IsChecked="{Binding IsSelected}" Padding="12,0,0,0" HorizontalAlignment="Stretch" VerticalContentAlignment="Center"
+                              AutomationProperties.Name="{Binding Path}" ToolTip.Tip="{Binding Path}">
+                      <StackPanel Spacing="2">
+                        <TextBlock Text="{Binding Path}" TextTrimming="PathSegmentEllipsis" />
+                        <TextBlock Classes="caption muted" Text="{Binding Caption}" />
+                      </StackPanel>
+                    </CheckBox>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Border>
+        </StackPanel>
+        <TextBlock Classes="muted" Text="{Binding LeftoverNote}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                   IsVisible="{Binding LeftoverNote, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

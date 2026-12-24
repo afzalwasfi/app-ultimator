@@ -83,17 +83,17 @@ jobs:
 
       - name: Open the window
         run: |
-          xvfb-run -a -s "-screen 0 1280x900x24" app-updater --demo --theme light --screenshot shots/deb.png
+          xvfb-run -a -s "-screen 0 1280x900x24" app-ultimator --demo --theme light --screenshot shots/deb.png
           chmod +x dist/*.AppImage
           xvfb-run -a -s "-screen 0 1280x900x24" env APPIMAGE_EXTRACT_AND_RUN=1 ./dist/*.AppImage --demo --theme dark --screenshot "$PWD/shots/appimage.png"
 
       - name: Scan and update with apt
-        run: bash tests/linux/e2e-apt.sh app-updater
+        run: bash tests/linux/e2e-apt.sh app-ultimator
 
       - name: Scan and update with Flatpak
         run: |
           sudo apt-get -q -y install flatpak dbus-user-session > /dev/null
-          dbus-run-session -- bash tests/linux/e2e-flatpak.sh app-updater
+          dbus-run-session -- bash tests/linux/e2e-flatpak.sh app-ultimator
 
       - name: Scan and update on Fedora, openSUSE and Arch
         run: |

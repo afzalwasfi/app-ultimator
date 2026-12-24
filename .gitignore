@@ -478,7 +478,7 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-# App Updater
+# App Ultimator
 publish/
 artifacts/
 dist/

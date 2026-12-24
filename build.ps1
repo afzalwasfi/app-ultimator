@@ -1,12 +1,12 @@
 <#
 .SYNOPSIS
-    Builds the Windows release of App Updater: tests, publish, installer, portable zip and checksums.
+    Builds the Windows release of App Ultimator: tests, publish, installer, portable zip and checksums.
 
 .DESCRIPTION
     Runs in Windows PowerShell 5.1 and PowerShell 7+.
     Output goes to dist\:
-      AppUpdater-Setup-<version>-win-x64.exe
-      AppUpdater-<version>-win-x64-portable.zip
+      AppUltimator-Setup-<version>-win-x64.exe
+      AppUltimator-<version>-win-x64-portable.zip
       SHA256SUMS-windows.txt
 
 .PARAMETER Version
@@ -42,14 +42,14 @@ $ProgressPreference = 'SilentlyContinue'
 
 $Root = $PSScriptRoot
 $PropsFile = Join-Path $Root 'Directory.Build.props'
-$AppProject = Join-Path $Root 'src\AppUpdater.App\AppUpdater.App.csproj'
-$IssFile = Join-Path $Root 'installer\AppUpdater.iss'
+$AppProject = Join-Path $Root 'src\AppUltimator.App\AppUltimator.App.csproj'
+$IssFile = Join-Path $Root 'installer\AppUltimator.iss'
 $LicenseFile = Join-Path $Root 'LICENSE'
 $NoticesFile = Join-Path $Root 'THIRD-PARTY-NOTICES.txt'
 $PublishDir = Join-Path $Root 'publish\win-x64'
 $DistDir = Join-Path $Root 'dist'
 $Runtime = 'win-x64'
-$ExeName = 'AppUpdater.exe'
+$ExeName = 'AppUltimator.exe'
 
 function Write-Step([string] $Message) {
     Write-Host ''
@@ -267,7 +267,7 @@ $env:DOTNET_NOLOGO = '1'
 
 $SourceRevision = Get-SourceRevision
 
-Write-Host "App Updater $Version ($Configuration, $Runtime)"
+Write-Host "App Ultimator $Version ($Configuration, $Runtime)"
 Write-Host "dotnet: $dotnet"
 Write-Host "ISCC:   $iscc"
 Write-Host "Commit: $(if ($SourceRevision) { $SourceRevision } else { '(from the .NET SDK)' })"
@@ -321,9 +321,9 @@ try {
     }
 
     New-Item -ItemType Directory -Force -Path $DistDir | Out-Null
-    $setupBase = "AppUpdater-Setup-$Version-$Runtime"
+    $setupBase = "AppUltimator-Setup-$Version-$Runtime"
     $setupPath = Join-Path $DistDir "$setupBase.exe"
-    $zipPath = Join-Path $DistDir "AppUpdater-$Version-$Runtime-portable.zip"
+    $zipPath = Join-Path $DistDir "AppUltimator-$Version-$Runtime-portable.zip"
     $sumsPath = Join-Path $DistDir 'SHA256SUMS-windows.txt'
     foreach ($old in @($setupPath, $zipPath, $sumsPath)) {
         if (Test-Path -LiteralPath $old) {

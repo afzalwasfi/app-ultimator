@@ -1,0 +1,107 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:AppUltimator.App.Controls"
+             xmlns:vm="using:AppUltimator.App.ViewModels"
+             x:Class="AppUltimator.App.Views.InstallView"
+             x:DataType="vm:InstallViewModel">
+
+  <Grid RowDefinitions="Auto,*">
+    <Grid Margin="32,20,32,16" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+      <StackPanel Spacing="8" MaxWidth="720" HorizontalAlignment="Left">
+        <TextBlock Classes="display" Text="{Binding Headline}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        <TextBlock Classes="lead muted" Text="{Binding Support}" TextWrapping="Wrap" />
+      </StackPanel>
+      <Button Grid.Column="1" Classes="hero" Classes.accent="{Binding PrimaryIsAccent}" Content="{Binding PrimaryText}" Command="{Binding PrimaryCommand}"
+              MinWidth="168" VerticalAlignment="Top" Margin="24,8,0,0" />
+
+      <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,20,0,0" ColumnDefinitions="320,*,Auto" IsVisible="{Binding IsBrowsing}">
+        <TextBox x:Name="SearchBox" Text="{Binding Query}" PlaceholderText="Search all apps"
+                 AutomationProperties.Name="Search all apps" ToolTip.Tip="Search the whole catalog (Ctrl+F)">
+          <TextBox.InnerLeftContent>
+            <c:IconView Data="{StaticResource IconSearch}" Foreground="{DynamicResource MutedInkBrush}" Margin="10,0,0,0" />
+          </TextBox.InnerLeftContent>
+        </TextBox>
+        <TextBlock Grid.Column="1" Text="{Binding SelectionText}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="16,0,8,0"
+                   IsVisible="{Binding ShowSelection}" ToolTip.Tip="{Binding SelectionText}" />
+        <Button Grid.Column="2" Theme="{StaticResource SubtleButton}" Command="{Binding ClearCommand}" IsVisible="{Binding ShowSelection}">
+          <TextBlock Classes="strong" Text="Clear" Foreground="{DynamicResource AccentBrush}" />
+        </Button>
+      </Grid>
+
+      <c:AppShelf Grid.Row="1" Grid.ColumnSpan="2" Margin="0,20,0,0" HorizontalAlignment="Left" Tiles="{Binding ShelfTiles}" IsVisible="{Binding IsRunVisible}"
+                  ReduceMotion="{Binding $parent[Window].((vm:MainViewModel)DataContext).ReduceMotion}" AutomationProperties.Name="{Binding Headline}" />
+    </Grid>
+
+    <!-- Choosing -->
+    <ScrollViewer Grid.Row="1" IsVisible="{Binding IsBrowsing}" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="32,0,32,24">
+        <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,4,0,12" IsVisible="{Binding IsSearching}">
+          <Border Width="160" Height="4" CornerRadius="2" VerticalAlignment="Center" Background="{DynamicResource LineBrush}" ClipToBounds="True">
+            <ProgressBar IsIndeterminate="{Binding IsSearching}" Background="Transparent" MinWidth="0" MinHeight="4" Height="4" AutomationProperties.Name="Searching" />
+          </Border>
+          <TextBlock Classes="muted" Text="Searching the catalog" />
+        </StackPanel>
+        <TextBlock Classes="muted" Text="{Binding Note}" TextWrapping="Wrap" Margin="0,4,0,12" AutomationProperties.LiveSetting="Polite"
+                   IsVisible="{Binding Note, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <ItemsControl ItemsSource="{Binding Groups}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:CatalogGroup">
+              <StackPanel Spacing="8" Margin="0,0,0,24">
+                <TextBlock Classes="subtitle" Text="{Binding Title}" />
+                <TextBlock Classes="caption muted" Text="{Binding Hint}" TextWrapping="Wrap" Margin="0,-4,0,0"
+                           IsVisible="{Binding Hint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <ItemsControl ItemsSource="{Binding Apps}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <UniformGrid Columns="3" ColumnSpacing="8" RowSpacing="8" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CatalogAppViewModel">
+                      <CheckBox Theme="{StaticResource AppCell}" IsChecked="{Binding IsSelected}" IsEnabled="{Binding CanSelect}"
+                                AutomationProperties.Name="{Binding AccessibleName}" ToolTip.Tip="{Binding Tip}">
+                        <Grid ColumnDefinitions="Auto,*">
+                          <c:ProgramTile Width="36" Height="36" Program="{Binding Name}" Source="{Binding Icon}" />
+                          <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Classes="strong" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                            <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsInstalled}">
+                              <c:StatusIcon Tone="UpToDate" Width="14" Height="14" VerticalAlignment="Center" />
+                              <TextBlock Classes="caption muted" Text="Installed" />
+                            </StackPanel>
+                            <TextBlock Classes="caption muted" Text="{Binding Caption}" TextTrimming="CharacterEllipsis" IsVisible="{Binding !IsInstalled}" />
+                          </StackPanel>
+                        </Grid>
+                      </CheckBox>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <!-- Opens the browser. Nothing found there is installed by this app. -->
+        <StackPanel Spacing="4" IsVisible="{Binding WebSearchText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+          <TextBlock Classes="subtitle" Text="Not here?" />
+          <TextBlock Classes="muted" Text="If you look for it in your browser, download it only from the publisher's own site." TextWrapping="Wrap" />
+          <WrapPanel Margin="0,8,0,0">
+            <Button Command="{Binding SearchGitHubCommand}" Content="Search GitHub too" IsVisible="{Binding CanSearchGitHub}" Margin="0,0,8,8" />
+            <Button Command="{Binding SearchWebCommand}" Margin="0,0,0,8">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="{Binding WebSearchText}" MaxWidth="360" TextTrimming="CharacterEllipsis" />
+                <c:IconView Data="{StaticResource IconOpen}" Width="14" Height="14" />
+              </StackPanel>
+            </Button>
+          </WrapPanel>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Installing and the result: the same rows as an update -->
+    <Border Grid.Row="1" Margin="32,0,32,24" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
+            CornerRadius="{StaticResource SurfaceRadius}" ClipToBounds="True" VerticalAlignment="Top" IsVisible="{Binding IsRunVisible}">
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <ItemsControl ItemsSource="{Binding Run}" />
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</UserControl>

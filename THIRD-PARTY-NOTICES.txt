@@ -1,6 +1,6 @@
-App Updater third-party notices
+App Ultimator third-party notices
 
-App Updater is licensed under the MIT License (see LICENSE). It includes
+App Ultimator is licensed under the MIT License (see LICENSE). It includes
 the third-party components below, under their own licenses.
 
 ========================================================================
@@ -199,3 +199,12 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Simple Icons (app logos in the catalog)
+https://github.com/simple-icons/simple-icons
+License: CC0 1.0 Universal (public domain dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The logos are trademarks of their owners. They are used only to identify each app,
+and do not mean that its owner endorses App Ultimator.
