@@ -115,6 +115,13 @@ public class LinuxTests
         Assert.Equal(("Full system update", 2), (item.Name, item.Packages.Count));
     }
 
+    [Theory]
+    [InlineData("org.gimp.GIMP\t3.0.6\n", "3.0.6")]
+    [InlineData("org.gimp.GIMP\t\n", "")]
+    [InlineData("org.gimp.GIMP\n", "")]
+    public void Flatpak_rows_without_a_version_still_count(string output, string version) =>
+        Assert.Equal(["org.gimp.GIMP", version], Assert.Single(PackageLists.ParseFlatpak(output, 2)));
+
     [Fact]
     public async Task Flatpak_keeps_user_and_system_copies_apart()
     {

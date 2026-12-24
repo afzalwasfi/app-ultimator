@@ -110,10 +110,14 @@ internal static partial class PackageLists
             .Where(t => t.Length >= 5 && IsPackageName(t[0]) && SnapRevision().IsMatch(t[2]))
             .Select(t => (t[0], t[1], t[^1]))];
 
-    /// <summary>Tab-separated rows, as flatpak prints with --columns to a pipe.</summary>
+    /// <summary>
+    /// Tab-separated rows, as flatpak prints with --columns to a pipe. Values missing at the end of a row,
+    /// such as a version the remote doesn't publish, come back empty.
+    /// </summary>
     public static IReadOnlyList<string[]> ParseFlatpak(string? output, int columns) =>
         [.. (output ?? string.Empty).Split('\n').Select(l => l.TrimEnd('\r').Split('\t').Select(c => c.Trim()).ToArray())
-            .Where(c => c.Length == columns && FlatpakId().IsMatch(c[0]))];
+            .Where(c => c.Length <= columns && FlatpakId().IsMatch(c[0]))
+            .Select(c => (string[])[.. c, .. Enumerable.Repeat(string.Empty, columns - c.Length)])];
 
     /// <summary>Every name is checked before it goes on a root command line.</summary>
     public static bool IsPackageName(string name) => PackageName().IsMatch(name);

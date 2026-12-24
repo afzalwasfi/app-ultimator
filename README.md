@@ -87,7 +87,7 @@ The same program works in a terminal. On Linux with the `.deb`:
 app-updater scan                   # list updates
 app-updater scan --json            # everything installed, as JSON
 app-updater update --all           # update everything the window would tick
-app-updater update Mozilla.Firefox # update by id
+app-updater update gimp            # update by id, as shown by scan
 ```
 
 On Windows, use `AppUpdater.exe` from its folder and pipe the output, so PowerShell waits for it: `.\AppUpdater.exe scan | Out-Host`.

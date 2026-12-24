@@ -13,6 +13,9 @@ older="$(flatpak remote-info --user --log flathub "$id" | awk '/Commit:/ { print
 flatpak update --user -y --noninteractive --no-deps --no-related --commit="$older" "$id"
 [ "$(flatpak info --user --show-commit "$id")" = "$older" ]
 
+echo "flatpak prints:"
+flatpak remote-ls --updates --app --user --columns=application,version | cat -A
+flatpak list --app --user --columns=application,version,active,latest | cat -A
 "$app" scan
 "$app" scan --json | python3 -c '
 import json, sys

@@ -20,10 +20,15 @@ public sealed partial class DistroPackageSource : IUpdateSource
     [
         new("apt", "APT", ["apt-get", "dpkg-query"],
             // Keeps the user's edited configuration files, and waits for another package manager to finish.
+            // Naming a library here would mark it as chosen by the user and hide it from autoremove, so the marks are put back.
             """
             export DEBIAN_FRONTEND=noninteractive
             apt-get -q -o DPkg::Lock::Timeout=300 update
-            exec apt-get -q -y -o DPkg::Lock::Timeout=300 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold install --only-upgrade "$@"
+            auto=$(apt-mark showauto "$@")
+            apt-get -q -y -o DPkg::Lock::Timeout=300 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold install --only-upgrade "$@"
+            code=$?
+            [ -z "$auto" ] || apt-mark auto $auto > /dev/null
+            exit $code
             """, [], []),
         new("dnf", "DNF", ["dnf", "rpm"], """exec dnf -y --refresh upgrade "$@" """, [], []),
         // zypper: 106 = a repository was skipped, 102 = restart needed, 103 = zypper itself was updated.

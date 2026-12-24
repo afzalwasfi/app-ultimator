@@ -33,7 +33,17 @@ assert sys.argv[1] in names, f"{sys.argv[1]} is not among the updates: {sorted(n
 assert any(i["status"] == "upToDate" and i["id"] == "app-updater" for i in apt), "App Updater's own menu entry was not matched to its package"
 PY
 
-sudo "$app" update --all
+# As a normal user, the way people run it: root comes from pkexec, which this rule answers in place of a person.
+sudo tee /etc/polkit-1/rules.d/49-app-updater-ci.rules > /dev/null <<JS
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.policykit.exec" && subject.user == "$(id -un)") return polkit.Result.YES;
+});
+JS
+sudo systemctl restart polkit
+sudo apt-mark auto "$package"
+"$app" update --all
+apt-mark showauto "$package" | grep -qx "$package" || { echo "$package lost its automatically installed mark"; exit 1; }
+grep -h "Running pkexec" ~/.local/state/AppUpdater/logs/*.log | tail -n 1 | cut -c1-60
 new="$(dpkg-query -W -f '${Version}' "$package")"
 echo "$package: $old -> $new"
 dpkg --compare-versions "$new" gt "$old"
