@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=App Updater
+GenericName=Software Updater
+Comment=Find outdated programs and update them from official sources
+Exec=app-updater
+Icon=app-updater
+Terminal=false
+Categories=System;PackageManager;
+Keywords=update;updater;upgrade;outdated;software;apps;programs;packages;
+StartupNotify=true
+StartupWMClass=AppUpdater

@@ -1,0 +1,14 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Calculating upgrade...
+The following NEW packages will be installed:
+  linux-image-6.8.0-51-generic
+The following packages have been kept back:
+  gjs
+3 upgraded, 1 newly installed, 0 to remove and 1 not upgraded.
+Inst gimp [2.10.36-3] (2.10.36-3ubuntu0.24.04.1 Ubuntu:24.04/noble-updates [amd64])
+Inst linux-image-6.8.0-51-generic (6.8.0-51.52 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst linux-image-generic [6.8.0-49.49] (6.8.0-51.52 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst libssl3t64 [3.0.13-0ubuntu3.3] (3.0.13-0ubuntu3.4 Ubuntu:24.04/noble-updates [amd64])
+Conf gimp (2.10.36-3ubuntu0.24.04.1 Ubuntu:24.04/noble-updates [amd64])

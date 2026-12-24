@@ -1,0 +1,11 @@
+Found Zoom Workplace [Zoom.Zoom]
+Version: 7.3.55624
+Publisher: Zoom
+Publisher Url: https://zoom.us/
+Homepage: https://zoom.us/
+License Url: https://explore.zoom.us/en/terms/
+Installer:
+  Installer Type: msi
+  Installer Url: https://zoom.us/client/7.3.0.55624/ZoomInstallerFull.msi?archType=x64
+  Installer SHA256: 04b389e4f8bff57d3894878d12d380f41cdb31021e1c57e29403f2d0c5d2093b
+  Release Date: 2026-12-22

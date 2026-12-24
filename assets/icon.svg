@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>App Updater</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F66DB"/>
+      <stop offset="1" stop-color="#17409C"/>
+    </linearGradient>
+    <mask id="gap">
+      <rect width="256" height="256" fill="#fff"/>
+      <rect x="70" y="38" width="148" height="148" rx="38" fill="#000"/>
+    </mask>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#tile)"/>
+  <rect x="48" y="92" width="116" height="116" rx="28" fill="#F7F8FB" fill-opacity="0.42" mask="url(#gap)"/>
+  <rect x="80" y="48" width="128" height="128" rx="28" fill="#F7F8FB"/>
+  <path d="M144,146 V78 M116,106 L144,78 L172,106" fill="none" stroke="#1F4FB8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

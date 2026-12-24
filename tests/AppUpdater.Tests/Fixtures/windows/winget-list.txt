@@ -1,0 +1,9 @@
+Name                           Id                                                                 Version       Available Source
+--------------------------------------------------------------------------------------------------------------------------------
+3D Viewer                      MSIX\Microsoft.Microsoft3DViewer_6.1908.2042.0_x64__8wekyb3d8bbwe  6.1908.2042.0           
+Git                            Git.Git                                                            2.56.1.2                winget
+Intel® Graphics Command Center MSIX\AppUp.IntelGraphicsExperience_1.100.5688.0_x64__8j3eq9eme6ctt 1.100.5688.0            
+Microsoft Update Health Tools  ARP\Machine\X64\{1FC1A6C2-576E-489A-9B4A-92D21F542136}             3.74.0.0                
+WindowsAppRuntime.1.8          Microsoft.WindowsAppRuntime.1.8                                    1.8.12                  winget
+WindowsAppRuntime.1.8          Microsoft.WindowsAppRuntime.1.8                                    1.8.12                  winget
+Zoom Workplace (64-bit)        Zoom.Zoom                                                          7.2.51704     7.3.55624 winget

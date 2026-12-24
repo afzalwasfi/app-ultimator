@@ -1,0 +1,10 @@
+Name                                             Id                                Version   Available Source
+-------------------------------------------------------------------------------------------------------------
+Microsoft Windows Desktop Runtime - 8.0.23 (x64) Microsoft.DotNet.DesktopRuntime.8 8.0.23    8.0.34    winget
+Zoom Workplace (64-bit)                          Zoom.Zoom                         7.2.51704 7.3.55624 winget
+2 upgrades available.
+
+The following packages have an upgrade available, but require explicit targeting for upgrade:
+Name    Id              Version  Available Source
+-------------------------------------------------
+Discord Discord.Discord 1.0.9100 1.0.9219  winget

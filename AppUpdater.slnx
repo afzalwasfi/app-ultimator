@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AppUpdater.App/AppUpdater.App.csproj" />
+    <Project Path="src/AppUpdater.Core/AppUpdater.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AppUpdater.Tests/AppUpdater.Tests.csproj" />
+  </Folder>
+</Solution>
