@@ -165,7 +165,8 @@ public sealed class UninstallTests : IDisposable
 
         public Task<int?> RunAsync(string file, IReadOnlyList<string> arguments, bool elevate, bool hidden)
         {
-            Assert.True(elevate && Path.IsPathRooted(file));
+            Assert.True(elevate);
+            Assert.True(!OperatingSystem.IsWindows() || Path.IsPathRooted(file)); // Linux has no system folder to put in front.
             Runs.Add(arguments);
             run();
             return Task.FromResult(exit);

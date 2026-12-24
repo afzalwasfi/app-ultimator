@@ -51,11 +51,29 @@ tree --version
 nano --version | head -n 1
 
 echo "== $source: uninstall two programs in one go"
-# Two small programs with a menu entry, which is what makes them listed.
-case "$source" in
-    dnf) dnf -q -y install galculator mousepad > /dev/null ;;
-    zypper) zypper -q --non-interactive install --no-recommends galculator mousepad > /dev/null ;;
-    pacman) pacman -S --noconfirm galculator mousepad > /dev/null ;;
-esac
-$app uninstall "$source:galculator" "$source:mousepad" --yes
-if [ -e /usr/bin/galculator ] || [ -e /usr/bin/mousepad ]; then echo "They are still installed."; exit 1; fi
+# Not every distribution has the same programs, so use the first two that install and are listed.
+add() {
+    case "$source" in
+        dnf) dnf -q -y install "$1" ;;
+        zypper) zypper -q --non-interactive install --no-recommends "$1" ;;
+        pacman) pacman -S --noconfirm "$1" ;;
+    esac > /dev/null 2>&1
+}
+set --
+for name in galculator xterm htop gucharmap xarchiver; do
+    [ $# -lt 2 ] || break
+    add "$name" || { echo "No $name here."; continue; }
+    $app scan --json > /tmp/listed.json
+    if grep -q "\"id\": \"$name\"" /tmp/listed.json; then set -- "$@" "$name"; else echo "$name is not listed."; fi
+done
+[ $# -eq 2 ] || { echo "Found no two programs to test with."; exit 1; }
+$app uninstall "$source:$1" "$source:$2" --yes
+if [ -e "/usr/bin/$1" ] || [ -e "/usr/bin/$2" ]; then echo "They are still installed."; exit 1; fi
+
+if [ "$source" = dnf ]; then
+    echo "== dnf: refuse when another package needs the program"
+    # Fedora's libmousepad0 needs mousepad.
+    add mousepad
+    if $app uninstall dnf:mousepad --yes; then echo "It should have refused."; exit 1; fi
+    [ -e /usr/bin/mousepad ] && rpm -q mousepad libmousepad0
+fi
