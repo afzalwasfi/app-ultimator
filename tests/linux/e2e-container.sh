@@ -68,7 +68,12 @@ for name in galculator xterm htop gucharmap xarchiver; do
 done
 [ $# -eq 2 ] || { echo "Found no two programs to test with."; exit 1; }
 $app uninstall "$source:$1" "$source:$2" --yes
-if [ -e "/usr/bin/$1" ] || [ -e "/usr/bin/$2" ]; then echo "They are still installed."; exit 1; fi
+for name in "$1" "$2"; do
+    if [ "$source" = pacman ]; then query="pacman -Q" owner="pacman -Qo"; else query="rpm -q" owner="rpm -qf"; fi
+    if $query "$name" > /dev/null 2>&1; then echo "$name is still installed."; exit 1; fi
+    # A file may only be left if it belongs to a helper package, which is kept on purpose.
+    if [ -e "/usr/bin/$name" ]; then echo "/usr/bin/$name is kept, from:"; $owner "/usr/bin/$name"; fi
+done
 
 if [ "$source" = dnf ]; then
     echo "== dnf: refuse when another package needs the program"

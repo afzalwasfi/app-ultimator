@@ -73,7 +73,7 @@ Except for GitHub downloads, which App Ultimator checks itself, these checks are
 ## What it won't do
 
 - **Guess.** A program that no catalog covers is listed under **Not covered**, not as up to date.
-- **Remove anything without asking.** Uninstalling always shows the full list and waits for a second click. Parts of Windows and App Ultimator itself aren't offered, and on Linux it stops if another package needs what you chose. Leftover files are listed first and go to the Recycle Bin or Trash. A folder is only listed when it has exactly the program's name and no remaining program could be using it, so now and then something small stays behind. The registry is not cleaned, apart from dead winget folders in your PATH.
+- **Remove anything without asking.** Uninstalling always shows the full list and waits for a second click. Parts of Windows and App Ultimator itself aren't offered, and on Linux it stops if another package needs what you chose. Leftover files are listed first and go to the Recycle Bin or Trash. A folder is only listed when it has exactly the program's name and no remaining program could be using it, so now and then something small stays behind. On Linux, helper packages that were installed along with a program are kept too; your package manager can clear those, for example with `apt autoremove`. The registry is not cleaned, apart from dead winget folders in your PATH.
 - **Choose risky updates for you.** Programs you pinned, whose installed version can't be read, or that ask to be updated only by name are shown but not ticked.
 - **Add a source.** On Linux, Flatpak apps are offered only if you have set up Flathub or another remote yourself.
 - **Interrupt an installer.** **Stop** finishes the program being updated and starts no more.
