@@ -90,13 +90,17 @@ jobs:
       - name: Scan and update with apt
         run: bash tests/linux/e2e-apt.sh app-updater
 
-      # Older images are used where one exists, so there is something to update.
+      - name: Scan and update with Flatpak
+        run: |
+          sudo apt-get -q -y install flatpak dbus-user-session > /dev/null
+          dbus-run-session -- bash tests/linux/e2e-flatpak.sh app-updater
+
       - name: Scan and update on Fedora, openSUSE and Arch
         run: |
-          run() { docker run --rm -e MUST_HAVE_UPDATES="$2" -v "$PWD/publish/linux-x64:/app:ro" -v "$PWD/tests/linux:/e2e:ro" "$1" sh /e2e/e2e-container.sh > "$3.log" 2>&1; }
-          run fedora:latest "" fedora & a=$!
-          run opensuse/leap:latest "" opensuse & b=$!
-          run archlinux:latest "" arch & c=$!
+          run() { docker run --rm -v "$PWD/publish/linux-x64:/app:ro" -v "$PWD/tests/linux:/e2e:ro" "$1" sh /e2e/e2e-container.sh > "$2.log" 2>&1; }
+          run fedora:latest fedora & a=$!
+          run opensuse/leap:latest opensuse & b=$!
+          run archlinux:latest arch & c=$!
           status=0
           for job in "$a" "$b" "$c"; do wait "$job" || status=1; done
           for log in fedora opensuse arch; do echo "::group::$log"; tail -n 60 "$log.log"; echo "::endgroup::"; done

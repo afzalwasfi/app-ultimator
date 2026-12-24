@@ -11,6 +11,13 @@ if command -v dnf > /dev/null; then
 elif command -v zypper > /dev/null; then
     zypper -q --non-interactive refresh > /dev/null
     zypper -q --non-interactive install libstdc++6 > /dev/null
+    # The image is usually current, so go back to an older version of something small.
+    for name in curl openssl-3 libxml2-2 vim-small less gzip tar; do
+        old="$(zypper -q search -s --match-exact -t package "$name" | awk -F'|' '$5 ~ /x86_64/ { gsub(/ /, "", $4); print $4 }' | tail -n 1)"
+        [ -n "$old" ] || continue
+        zypper -q --non-interactive install --oldpackage --force-resolution "$name=$old" > /dev/null 2>&1 || continue
+        zypper -q list-updates | grep -q " $name " && { echo "Testing with $name, now $old"; break; }
+    done
     source=zypper
 else
     # A partial upgrade is fine in a container that is thrown away.
@@ -22,8 +29,9 @@ echo "== $source: scan"
 $app scan --json > /tmp/before.json
 grep -q "\"id\": \"$source\"" /tmp/before.json
 $app scan
-if [ -n "${MUST_HAVE_UPDATES:-}" ]; then
-    grep -q '"status": "updateAvailable"' /tmp/before.json || { echo "Expected updates in this image."; exit 1; }
+# A current Fedora or Arch image may have nothing to update; the log shows it.
+if [ "$source" = zypper ]; then
+    grep -q '"status": "updateAvailable"' /tmp/before.json || { echo "Expected an update."; exit 1; }
 fi
 echo "== $source: update"
 $app update --all
